@@ -10,7 +10,7 @@ The [SWORD protocol](http://swordapp.org/) provides extended [AtomPub](https://t
 
 > This is not called "format negotiation" because the alternate representations may be of the same media type, but use different capabilities of that type, be in different languages, etc.
 
-SWORD defines an HTTP protocol implementation to post content for deposit in repositories. A SWORD service document defines collections and acceptable media types for this collections. Given a client posts content of an accepted media type the receiving repository service should know how to handle that content. The SWORD service implementation - an actual fork of <http://sourceforge.net/projects/sword-app/> - supports an extensible set of file handlers to handle particular media types (and package formats).
+SWORD defines an HTTP protocol implementation to post content for deposit in repositories. A SWORD service document defines collections and acceptable media types for this collections. Given a client posts content of an accepted media type the receiving repository service should know how to handle that content. The SWORD service implementation - an actual fork of <http://sourceforge.net/projects/sword-app> - supports an extensible set of file handlers to handle particular media types (and package formats).
 
 * Learn more about how SWORD works: <http://swordapp.org/about/>
 
