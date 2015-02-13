@@ -1,0 +1,1 @@
+First, a [SWORD Service]() has to be deployed and configured. See <https://github.com/slub/sword-fedora> on how to do this. Second, the Qucosa METS File Handler has to installed and registered with the SWORD Server. See <https://github.com/qucosa/qucosa-sword-filehandler>. Now `application/vnd.qucosa.mets+xml` media-type and protocols can be used.
