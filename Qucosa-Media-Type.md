@@ -1,1 +1,16 @@
-To specify how content should look like and how the SWORD service should handle the content Qucosa defines a vendor specific media type: `application/vnd.qucosa.mets+xml`.
+To specify how content should look like and how the SWORD service should handle the content Qucosa defines a vendor specific media-type: `application/vnd.qucosa.mets+xml`. When the SWORD service encounters a deposit request for this media-type it activates the Qucosa File Handler to carry out that request depending on HTTP request method (PUT, POST, DELETE) and deposit URL (collection and object IDs).
+
+### METS/XML as media format
+
+The base format for data for the Qucosa media-type is an application of the [Library of Congress](http://www.loc.gov/)(LOC) [Metadata Encoding and Transmission Standard](http://www.loc.gov/standards/mets/)(METS). Within the METS XML schema Qucosa metadata is embedded using the [Metadata Object Description Schema](http://www.loc.gov/standards/mods/)(MODS). The last part of the media-type name `.mets+xml` denotes the fact that XML is used to encode a METS document.
+
+A Qucosa METS XML document describes MODS metadata, auxiliary Qucosa repository information and references attachments such as local or URL referenced files. Whether MODS or attachment sections have to be present is defined in the context of the particular protocol function such as `ingest` or `update`. For example, sending an `ingest` requires valid a METS/MODS document being send via POST to a valid collection URL (as specified in the SWORD service document), while an `update` protocol operation allows a less complete METS document to be send via PUT to a valid URL (of a previously ingested deposit).
+
+### Control flow
+
+A service that accepts `application/vnd.qucosa.mets+xml` documents offers the following HTTP methods:
+
+* GET is used to **retrieve** the representation of an ingested deposit.
+* POST is used to **ingest** a given deposit into a specified collection.
+* PUT is used to **update** a specified deposit using a full or partially defined METS/XML document.
+* DELETE is used to **delete** a specified deposit. Whether the deposit is indeed purged from the repository or just gets marked a 'deleted' depends on the deletion strategy of the file handler. The Qucosa File Handler changes the state of the Fedora object representing the deposit to 'DELETED'.
