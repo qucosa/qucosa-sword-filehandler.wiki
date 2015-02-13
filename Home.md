@@ -16,4 +16,4 @@ SWORD defines an HTTP protocol implementation to post content for deposit in rep
 
 ### Why a custom media type?
 
-The [Qucosa Repository Project](https://github.com/qucosa) uses a [Fedora Repository](http://fedorarepository.org/) and several auxiliary services. However, Fedora's data model is not restricting the form of digital assets, how they are created and updated. That's totally application specific. The `application/vnd.qucosa.mets+xml` media type defines a vendor specific data format and protocol for the Qucosa Repository that is understood by the Qucosa SWORD File Handler.
+The [Qucosa Repository Project](https://github.com/qucosa) uses a [Fedora Repository](http://fedorarepository.org/) and several auxiliary services. However, Fedora's data model is not restricting the form of digital assets or how they are created and updated. That's totally application specific. The `application/vnd.qucosa.mets+xml` media type defines a vendor specific *data format and protocol* for the Qucosa Repository that is understood and implemented by the Qucosa SWORD File Handler.
