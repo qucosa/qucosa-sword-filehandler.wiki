@@ -1,1 +1,1 @@
-Welcome to the qucosa-sword-filehandler wiki!
+The Qucosa SWORD File Handler provides a new media type `application/vnd.qucosa.mets+xml` and a set of SWORD collections and entries to control [Fedora 3](https://github.com/fcrepo3/fcrepo) object properties. It extends the ingesting mechanism of the [Fedora 3 SWORD implementation](https://github.com/slub/sword-fedora) provided by [SLUB](https://github.com/slub).
