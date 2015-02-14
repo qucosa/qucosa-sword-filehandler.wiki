@@ -61,3 +61,7 @@ Here is an overview of the structure:
     </mets:structMap>
 </mets:mets>
 ```
+
+### Interpretation on Ingest
+
+When the SWORD service processes an ingest request the Qucosa File Handler takes the METS document and extracts the necessary bits of information to create a proper Qucosa object.
