@@ -14,4 +14,4 @@ This options get queried in the File Handler resolution process if the File Hand
 ```
 
 ### Disclaimer
-Yes, this is an old fashioned way to do this sort of thing. In post Java 5 code you might use Java's [Service Provider API](http://www.developer.com/java/article.php/3848881/Service-Provider-Interface-Creating-Extensible-Java-Applications.htm) instead. But the original SWORD server coding dates further back.
+Yes, this is an old fashioned way to do this sort of thing. In post Java 5 code you might use Java's [Service Provider API](https://code.google.com/p/spi/wiki/HowToSpi) instead. But the original SWORD server coding dates further back.
