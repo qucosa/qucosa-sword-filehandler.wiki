@@ -6,7 +6,7 @@ The base format for data for the Qucosa media-type is an application of the [Lib
 
 A Qucosa METS XML document describes MODS metadata, auxiliary Qucosa repository information and references attachments such as local or URL referenced files. Whether MODS or attachment sections have to be present is defined in the context of the particular protocol function such as `ingest` or `update`. For example, sending an `ingest` requires valid a METS/MODS document being send via POST to a valid collection URL (as specified in the SWORD service document), while an `update` protocol operation allows a less complete METS document to be send via PUT to a valid URL (of a previously ingested deposit).
 
-* See [Qucosa METS Profile]() for a more detailed explanation of the shape of Qucosa METS.
+* See [Qucosa METS Profile](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-METS-Profile) for a more detailed explanation of the shape of Qucosa METS.
 
 ### Control flow
 
