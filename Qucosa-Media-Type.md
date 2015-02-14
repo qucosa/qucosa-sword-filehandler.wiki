@@ -2,9 +2,11 @@ To specify how content should look like and how the SWORD service should handle 
 
 ### METS/XML as media format
 
-The base format for data for the Qucosa media-type is an application of the [Library of Congress](http://www.loc.gov/)(LOC) [Metadata Encoding and Transmission Standard](http://www.loc.gov/standards/mets/)(METS). Within the METS XML schema Qucosa metadata is embedded using the [Metadata Object Description Schema](http://www.loc.gov/standards/mods/)(MODS). The last part of the media-type name `.mets+xml` denotes the fact that XML is used to encode a METS document.
+The base format for data for the Qucosa media-type is an application of the [Library of Congress](http://www.loc.gov/) (LOC) [Metadata Encoding and Transmission Standard](http://www.loc.gov/standards/mets/) (METS). Within the METS XML schema Qucosa metadata is embedded using the [Metadata Object Description Schema](http://www.loc.gov/standards/mods/) (MODS). The last part of the media-type name `.mets+xml` denotes the fact that XML is used to encode a METS document.
 
 A Qucosa METS XML document describes MODS metadata, auxiliary Qucosa repository information and references attachments such as local or URL referenced files. Whether MODS or attachment sections have to be present is defined in the context of the particular protocol function such as `ingest` or `update`. For example, sending an `ingest` requires valid a METS/MODS document being send via POST to a valid collection URL (as specified in the SWORD service document), while an `update` protocol operation allows a less complete METS document to be send via PUT to a valid URL (of a previously ingested deposit).
+
+* See [Qucosa METS Profile]() for a more detailed explanation of the shape of Qucosa METS.
 
 ### Control flow
 
