@@ -132,7 +132,5 @@ Date: Sat, 14 Feb 2015 13:11:13 GMT
    <sword:userAgent>curl/7.35.0</sword:userAgent>
 </atom:entry>
 ```
-
-
 * See the [Test Resources](https://github.com/qucosa/qucosa-sword-filehandler/tree/master/src/test/resources) for more XML examples.
 
