@@ -1,4 +1,14 @@
-To specify how content should look like and how the SWORD service should handle the content Qucosa defines a vendor specific media-type: `application/vnd.qucosa.mets+xml`. When the SWORD service encounters a deposit request for this media-type it activates the Qucosa File Handler to carry out that request depending on HTTP request method (PUT, POST, DELETE) and deposit URL (collection and object IDs).
+The [Qucosa Repository Project](https://github.com/qucosa) uses a [Fedora Repository](http://fedorarepository.org/) and several auxiliary services. However, Fedora's data model is not restricting the form of digital assets or how their content is created and updated. That's totally application specific.
+
+> A media-type is a contract between an API and its clients. 
+
+The [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type) defines a vendor specific *data format and protocol* for the Qucosa Repository that is understood and implemented by the Qucosa SWORD File Handler.
+
+* Learn more about Media Types and their role in API design:
+  * <http://stackoverflow.com/questions/880881/rest-media-type-explosion>
+  * <http://www.infoq.com/presentations/robinson-restful-enterprise>
+
+When the SWORD service encounters a deposit request for this media-type it activates the Qucosa File Handler to carry out that request depending on HTTP request method (PUT, POST, DELETE) and deposit URL (collection and object IDs).
 
 ### METS/XML as media format
 
