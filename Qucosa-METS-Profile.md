@@ -1,0 +1,1 @@
+How does Qucosa acceptable METS XML look like and how does this relate to the [Qucosa Content Model](https://github.com/qucosa/qucosa-fcrepo-contentmodel).
