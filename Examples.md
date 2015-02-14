@@ -3,7 +3,7 @@
 After installing Qucosa SWORD File Handler and connecting it to a Fedora Commons 3 repository, you should be able to ask for the configured SWORD service document. Assuming a Fedora user `sword` with password `sword` requesting the service document can be done via `curl` similar to this:
 
 ```
-$ curl -i -usword:sword http://fedora.dev:8080/sword/servicedocument
+$ curl -i -usword:sword http://qucosa.app.dev:8080/sword/servicedocument
 ```
 
 This should then output the service document. Here an example of the standard configuration of <https://github.com/qucosa/qucosa-vagrant>:
@@ -34,3 +34,46 @@ Date: Fri, 13 Feb 2015 13:34:06 GMT
    </app:workspace>
 </app:service>
 ```
+
+### Ingesting an object
+
+In the same way one could do an ingest via `curl` by issuing a POST request on a collection. Here we ingest a METS document from an XML file:
+
+```
+$ curl -i -XPOST -usword:sword --data-binary @mets.xml -H'Content-Type:application/vnd.qucosa.mets+xml' 'qucosa.vagrant.dev:8080/sword/qucosa:all'
+```
+
+The returned SWORD document tells us about the details of the ingest and the URL of the ingested deposit:
+
+```
+HTTP/1.1 201 Created
+Server: Apache-Coyote/1.1
+Location: http://qucosa.app.dev/sword/qucosa:all/qucosa:2
+Content-Type: application/atom+xml;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Sat, 14 Feb 2015 12:29:23 GMT
+
+<?xml version="1.0" encoding="UTF-8"?>
+<atom:entry xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sword="http://purl.org/net/sword/">
+   <atom:id>qucosa:2</atom:id>
+   <atom:author>
+      <atom:name>sword</atom:name>
+   </atom:author>
+   <atom:content type="application/vnd.qucosa.mets+xml" src="http://qucosa.app.dev:8080/fedora/get/qucosa:2/upload"/>
+   <atom:generator uri="http://qucosa.app.dev/sword" version="1.3"/>
+   <atom:link href="http://qucosa.app.dev/sword/qucosa:all/qucosa:2" rel="edit" hreflang="en"/>
+   <atom:published>2015-02-14T12:29:23Z</atom:published>
+   <atom:rights type="text"/>
+   <atom:summary type="text"/>
+   <atom:title type="text">Qucosa: Quality Content of Saxony</atom:title>
+   <atom:updated>2015-02-14T12:29:23Z</atom:updated>
+   <sword:treatment>Preservation actions may occur on submited deposits</sword:treatment>
+   <sword:verboseDescription>Your deposit was added to the repository with identifier qucosa:2. Thank you for depositing.</sword:verboseDescription>
+   <sword:noOp>false</sword:noOp>
+   <sword:userAgent>curl/7.35.0</sword:userAgent>
+</atom:entry>
+```
+* *Note: Hostnames in the examples are made up.*
+* See the [Test Resources](https://github.com/qucosa/qucosa-sword-filehandler/tree/master/src/test/resources) for more XML examples.
+
+
