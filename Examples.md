@@ -132,5 +132,14 @@ Date: Sat, 14 Feb 2015 13:11:13 GMT
    <sword:userAgent>curl/7.35.0</sword:userAgent>
 </atom:entry>
 ```
-* See the [Test Resources](https://github.com/qucosa/qucosa-sword-filehandler/tree/master/src/test/resources) for more XML examples.
+* See the [Test Resources](https://github.com/qucosa/qucosa-sword-filehandler/tree/master/src/test/resources) for more XML examples, especially on how to delete specific datastreams.
 
+### Deleting a deposit
+
+Last but not least the HTTP DELETE method can be used to delete a deposited object from the repository:
+
+```
+$ curl -i -usword:sword -XDELETE http://172.28.128.3:8080/sword/qucosa:all/qucosa:2
+```
+
+This responds with a RESTful `HTTP/1.1 204 No Content` if the request was successful. Note that the object doesn't actually get purged from the repository, instead the Qucosa File Handler sets the object's state to `DELETED`. This behavior makes the DELETE method idempotent. So executing it again will not result in `HTTP/1.1 404 Not Found` but in `HTTP/1.1 204 No Content` again.
