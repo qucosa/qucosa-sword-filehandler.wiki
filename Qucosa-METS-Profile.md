@@ -65,9 +65,9 @@ Here is an overview of the structure:
 ### Interpretation on Ingest
 
 When the SWORD service processes an ingest request the Qucosa File Handler takes the METS document and extracts the necessary bits of information to create a proper Qucosa object. The extraction process is rather simple and straight forward: It's looking for **one** data section each:
-* One `<mets:dmdSec> with one <mets:mdWrap MDTYPE="MODS">` to extract a MODS record
-* One `<mets:amdSec> with one <mets:rigthsMD> with one <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="SLUBRIGHTS" MIMETYPE="application/vnd.slub-info+xml">` to extract a SLUB-INFO record
-* One `<mets:fileSec> with one <mets:fileGrp USE="ORIGINAL"> with any number of <mets:file> elements to extract attachment and upload information`
-* It doesn't evaluate the <mets:structMap> element. However, a METS document without this section is not valid.
+* One `<mets:dmdSec>` with one `<mets:mdWrap MDTYPE="MODS">` to extract a MODS record
+* One `<mets:amdSec>` with one `<mets:rigthsMD>` with one `<mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="SLUBRIGHTS" MIMETYPE="application/vnd.slub-info+xml">` to extract a SLUB-INFO record
+* One `<mets:fileSec>` with one `<mets:fileGrp USE="ORIGINAL">` with any number of `<mets:file>` elements to extract attachment and upload information`
+* It doesn't evaluate the `<mets:structMap>` element. However, a METS document without this section is not valid.
 
 **Never submit METS documents with more than one of the before mentioned METS sections. The behavior for multi-level METS documents is undefined and unimplemented.**
