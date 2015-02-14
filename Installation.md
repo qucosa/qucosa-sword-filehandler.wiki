@@ -1,3 +1,5 @@
+### Prerequisites
+
 First, a [SWORD Service]() has to be deployed and configured. See <https://github.com/slub/sword-fedora> on how to do this. Second, the Qucosa METS File Handler has to installed and registered with the SWORD Server. See <https://github.com/qucosa/qucosa-sword-filehandler>. Now [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type) and its protocols can be used.
 
 ### Content Negotiation and File Handler Resolution
