@@ -4,10 +4,6 @@ The [Qucosa Repository Project](https://github.com/qucosa) uses a [Fedora Reposi
 
 The [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type) defines a vendor specific *data format and protocol* for the Qucosa Repository that is understood and implemented by the Qucosa SWORD File Handler.
 
-* Learn more about Media Types and their role in API design:
-  * <http://stackoverflow.com/questions/880881/rest-media-type-explosion>
-  * <http://www.infoq.com/presentations/robinson-restful-enterprise>
-
 When the SWORD service encounters a deposit request for this media-type it activates the Qucosa File Handler to carry out that request depending on HTTP request method (PUT, POST, DELETE) and deposit URL (collection and object IDs).
 
 ### METS/XML as media format
@@ -29,3 +25,7 @@ A service that accepts `application/vnd.qucosa.mets+xml` documents offers the fo
 * PUT is used to **update** a specified deposit using a full or partially defined METS/XML document.
 
 * DELETE is used to **delete** a specified deposit. Whether the deposit is indeed purged from the repository or just gets marked a 'deleted' depends on the deletion strategy of the file handler. The Qucosa File Handler changes the state of the Fedora object representing the deposit to 'DELETED'.
+
+* Learn more about Media Types and their role in API design:
+  * <http://stackoverflow.com/questions/880881/rest-media-type-explosion>
+  * <http://www.infoq.com/presentations/robinson-restful-enterprise>
