@@ -26,6 +26,6 @@ A service that accepts `application/vnd.qucosa.mets+xml` documents offers the fo
 
 * DELETE is used to **delete** a specified deposit. Whether the deposit is indeed purged from the repository or just gets marked a 'deleted' depends on the deletion strategy of the file handler. The Qucosa File Handler changes the state of the Fedora object representing the deposit to 'DELETED'.
 
-* Learn more about Media Types and their role in API design:
-  * <http://stackoverflow.com/questions/880881/rest-media-type-explosion>
-  * <http://www.infoq.com/presentations/robinson-restful-enterprise>
+### Learn more about Media Types and their role in API design:
+* <http://stackoverflow.com/questions/880881/rest-media-type-explosion>
+* <http://www.infoq.com/presentations/robinson-restful-enterprise>
