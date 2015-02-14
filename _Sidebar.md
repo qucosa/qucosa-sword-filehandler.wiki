@@ -5,3 +5,4 @@
 - [Examples](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Examples)
 
 **How it works**
+- [Known issues](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Known-Issues)
