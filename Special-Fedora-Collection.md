@@ -1,0 +1,26 @@
+
+
+* Additional collection PID for metadata control API: `fedora:objects`
+* Provides: PUT
+
+The special collection `fedora:objects` contains Atom Entries of type `application/atom+xml;type=entry` which carry FOXML records to obtain and update Fedora Object properties. Using Fedora Atom messages conforms to the Fedora 3 Messaging API which is using this format in JMS context with messages like this:
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns="http://www.w3.org/2005/Atom"
+       xmlns:fedora-types="http://www.fedora.info/definitions/1/0/types/"
+       xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <id>urn:uuid:3773e144-1b63-4dde-8786-464243af9186</id>
+  <updated>2008-04-14T22:35:13.953Z</updated>
+  <author>
+    <name>fedoraAdmin</name>
+    <uri>http://localhost:8080/fedora</uri>
+  </author>
+  <title type="text">purgeObject</title>
+  <category term="demo:5" scheme="fedora-types:pid" label="xsd:string"></category>
+  <category term="purge message" scheme="fedora-types:logMessage" label="xsd:string"></category>
+  <category term="false" scheme="fedora-types:force" label="xsd:boolean"></category>
+  <summary type="text">demo:5</summary>
+  <content type="text">2008-04-14T22:35:13.953Z</content>
+</entry>
+```
