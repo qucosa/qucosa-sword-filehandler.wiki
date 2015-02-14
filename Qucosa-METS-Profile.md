@@ -1,1 +1,63 @@
-How does Qucosa acceptable METS XML look like and how does this relate to the [Qucosa Content Model](https://github.com/qucosa/qucosa-fcrepo-contentmodel).
+The [Qucosa Content Model](https://github.com/qucosa/qucosa-fcrepo-contentmodel) describes the [Fedora datastreams](https://wiki.duraspace.org/display/FEDORA38/Fedora+Digital+Object+Model#FedoraDigitalObjectModel-Datastreamsdata) for a valid Qucosa object. Beside the usual `DC` and `RELS-EXT` datastreams a Qucosa object has a `MODS` datastream of media-type `application/mods+xml` (a Library of Congress RFC), an `SLUB-INFO` datastream of type `application/vnd.slub-info+xml` (not formally defined) and a number of optional attachment datastreams with the media-type of their content respectively.
+
+* Learn more about the Fedora Digital Object Model: <https://wiki.duraspace.org/display/FEDORA38/Fedora+Digital+Object+Model>
+* Learn more about Library of Congress media-types: <https://tools.ietf.org/html/rfc6207>
+
+### METS Application Profile
+
+METS defines standard elements, structures and relations between elements. While the usages of elements themselves are mostly clearly defined and agreed on, the actual structure (which metadata sections? how many? Which attributes?) strongly depends on the use case. METS is a bit like XML in this sense. To handle this flexibility in situations requiring interoperability so called [METS Application Profiles](http://www.loc.gov/standards/mets/mets-profiles.html) are defined. 
+
+When submitting ingest or update requests to the SWORD Service using `application/vnd.qucosa.mets+xml` the Qucosa File Handler interprets the METS document and manages the deposit accordingly. For this to work the submitted METS must have a certain structure (Qucosa Profile).
+
+Here is an overview of the structure:
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<mets:mets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
+    xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/version19/mets.v1-9.xsd">
+
+    <!-- Descriptive metadata section -->
+    <mets:dmdSec ID="DMD_000">
+        <mets:mdWrap MDTYPE="MODS">
+            <mets:xmlData>
+                <!-- MODS description is embedded here -->
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+
+    <!-- Administrative metadata section -->
+    <mets:amdSec ID="AMD_000">
+        <mets:rightsMD ID="RIGHTS_000">
+            <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="SLUBRIGHTS" MIMETYPE="application/vnd.slub-info+xml">
+                <mets:xmlData>
+                    <!-- SLUB-INFO record is embedded here -->
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:rightsMD>
+    </mets:amdSec>
+
+    <!-- File section -->
+    <mets:fileSec>
+        <!-- This file-group holds all references to the objects attachments -->
+        <mets:fileGrp USE="ORIGINAL">
+            <!-- A file is described by ID, media-type and actual location -->
+            <mets:file ID="FILE_000" MIMETYPE="application/pdf">
+                <!--  -->
+                <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei1.pdf" xlink:title="Hauptdokument" />
+            </mets:file>
+            <!-- The number of files is not limited -->
+            <mets:file ID="FILE_001" MIMETYPE="application/pdf">
+                <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei2.pdf" />
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+
+    <!-- Logical document structure combines document metadata, administrative metadata and file references -->
+    <mets:structMap TYPE="LOGICAL">
+        <mets:div DMDID="DMD_000" AMDID="AMD_000" TYPE="article">
+            <mets:fptr FILEID="FILE_000" />
+            <mets:fptr FILEID="FILE_001" />
+        </mets:div>
+    </mets:structMap>
+</mets:mets>
+```
