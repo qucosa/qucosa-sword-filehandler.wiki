@@ -18,7 +18,7 @@ A Qucosa METS XML document describes MODS metadata, auxiliary Qucosa repository 
 
 A service that accepts `application/vnd.qucosa.mets+xml` documents offers the following HTTP methods:
 
-* GET is used to **retrieve** the representation of an ingested deposit. This is inherited from the [AtomPub roots of SWORD](http://tools.ietf.org/html/rfc5023#section-5.4.1) and is therefor not implemented in the Qucosa File Handler but by the SWORD Service it self.
+* GET is used to **retrieve** the ingest receipt of an ingested deposit. This is inherited from the [AtomPub roots of SWORD](http://tools.ietf.org/html/rfc5023#section-5.4.1) and is therefor not implemented in the Qucosa File Handler but by the SWORD Service it self.
 
 * POST is used to **ingest** a given deposit into a specified collection.
 
