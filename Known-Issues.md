@@ -8,4 +8,4 @@ Server errors will be misleading mostly. Often times Internal Server Errors (500
 
 ### Will this be fixed?
 
-Most likely, no. There will be a brand new implementation of the SWORD v2 protocol specification for Fedora Commons 4. So there is no need to further bother with the old SWORD Server implementation.
+Most likely, no. There will be a [brand new implementation of the SWORD v2 protocol specification for Fedora Commons 4](https://github.com/fcrepo4-labs/fcrepo4-swordserver). So there is no need to further bother with the old SWORD Server implementation.
