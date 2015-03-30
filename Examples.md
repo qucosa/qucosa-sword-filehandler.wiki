@@ -134,6 +134,12 @@ Date: Sat, 14 Feb 2015 13:11:13 GMT
 ```
 * See the [Test Resources](https://github.com/qucosa/qucosa-sword-filehandler/tree/master/src/test/resources) for more XML examples, especially on how to delete specific datastreams.
 
+### Mediation or Depositing on behalf of another user
+
+The request contains authentication information to authorize ingest requests. This ingest agent credentials don't always match the actual owner of the deposited object in the repository. This is where the [SWORD deposit mediation comes](http://www.swordapp.org/docs/sword-profile-1.3.html#a.2) in.
+
+By specifying an special header, e.g. ```X-On-Behalf-Of:slub```, the deposited object will now belong to the Fedora user ```slub``` and not to the user agent that authenticated for the request (e.g. ```sword``` for the previous examples).
+
 ### Deleting a deposit
 
 Last but not least the HTTP DELETE method can be used to delete a deposited object from the repository:
