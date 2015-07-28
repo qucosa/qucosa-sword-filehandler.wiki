@@ -1,6 +1,6 @@
 ### Prerequisites
 
-First, a [SWORD Service]() has to be deployed and configured. See <https://github.com/slub/sword-fedora> on how to do this. Second, the Qucosa METS File Handler has to installed and registered with the SWORD Server. See <https://github.com/qucosa/qucosa-sword-filehandler>. Now [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type) and its protocols can be used.
+First, a [SWORD Service](https://github.com/slub/sword-fedora) has to be deployed and configured. See <https://github.com/slub/sword-fedora> on how to do this. Second, the Qucosa METS File Handler has to installed and registered with the SWORD Server. See <https://github.com/qucosa/qucosa-sword-filehandler>. Now [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type) and its protocols can be used.
 
 ### Content Negotiation and File Handler Resolution
 
@@ -14,6 +14,9 @@ This options get queried in the File Handler resolution process if the File Hand
    <handler class="org.purl.sword.server.fedora.fileHandlers.QucosaMETSFileHandler"/>
 </file_handlers>
 ```
+### Datastream Versioning
+
+Ingested datastreams will not be versioned by default since version 1.5.3 of the [SWORD Service](https://github.com/slub/sword-fedora). To enable versioning on ingest for all datastreams set the JVM system property `datastream.versioning=true` when running the service.
 
 ### Disclaimer
 Yes, this is an old fashioned way to do this sort of thing. In post Java 5 code you might use Java's [Service Provider and Service Loader APIs](http://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html) instead. But the original SWORD server coding dates further back.
