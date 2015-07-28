@@ -1,6 +1,6 @@
 **Getting Started**
 - [About](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Home)
-- [Installation](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Installation)
+- [Installation and Operation](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Installation)
 
 **How it works**
 - [Qucosa Media Type](http://github.com/qucosa/qucosa-sword-filehandler/wiki/Qucosa-Media-Type)
