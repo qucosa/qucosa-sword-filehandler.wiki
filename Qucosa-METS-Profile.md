@@ -3,7 +3,7 @@ The [Qucosa Content Model](https://github.com/qucosa/qucosa-fcrepo-contentmodel)
 * Learn more about the Fedora Digital Object Model: <https://wiki.duraspace.org/display/FEDORA38/Fedora+Digital+Object+Model>
 * Learn more about Library of Congress media-types: <https://tools.ietf.org/html/rfc6207>
 
-### METS Application Profile
+## METS Application Profile
 
 METS defines standard elements, structures and relations between elements. While the usages of elements themselves are mostly clearly defined and agreed on, the actual structure (which metadata sections? how many? Which attributes?) strongly depends on the use case. METS is a bit like XML in this sense. To handle this flexibility in situations requiring interoperability so called [METS Application Profiles](http://www.loc.gov/standards/mets/mets-profiles.html) are defined. 
 
@@ -41,12 +41,12 @@ Here is an overview of the structure:
         <!-- This file-group holds all references to the objects attachments -->
         <mets:fileGrp USE="ORIGINAL">
             <!-- A file is described by ID, media-type and actual location -->
-            <mets:file ID="ATT_000" MIMETYPE="application/pdf">
+            <mets:file ID="ATT-0" MIMETYPE="application/pdf">
                 <!--  -->
                 <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei1.pdf" xlink:title="Hauptdokument" />
             </mets:file>
             <!-- The number of files is not limited -->
-            <mets:file ID="ATT_001" MIMETYPE="application/pdf">
+            <mets:file ID="ATT-1" MIMETYPE="application/pdf">
                 <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei2.pdf" />
             </mets:file>
         </mets:fileGrp>
@@ -55,13 +55,13 @@ Here is an overview of the structure:
     <!-- Logical document structure combines document metadata, administrative metadata and file references -->
     <mets:structMap TYPE="LOGICAL">
         <mets:div DMDID="DMD_000" AMDID="AMD_000" TYPE="article">
-            <mets:fptr FILEID="ATT_000" />
-            <mets:fptr FILEID="ATT_001" />
+            <mets:fptr FILEID="ATT-0" />
+            <mets:fptr FILEID="ATT-1" />
         </mets:div>
     </mets:structMap>
 </mets:mets>
 ```
-
+**Never submit METS documents with more than one of the before mentioned METS sections. The behavior for multi-level METS documents is undefined and unimplemented.**
 ### Interpretation on Ingest
 
 When the SWORD service processes an ingest request the Qucosa File Handler takes the METS document and extracts the necessary bits of information to create a proper Qucosa object. The extraction process is rather simple and straight forward: It's looking for **one** data section each:
@@ -85,4 +85,43 @@ If a referenced file is temporary just for an ingest or update request, the Quco
 
 For this to work, the SWORD service needs write access to the referenced file. In case the service fails to delete the file, any successful ingest is not effected and the file will just remain in the directory.
 
-**Never submit METS documents with more than one of the before mentioned METS sections. The behavior for multi-level METS documents is undefined and unimplemented.**
+### Download permission information via MODS file group
+
+Beside file elements in the file group `ORIGINAL` there can one more file group called `DOWNLOAD`. File elements in this group describe files which are meant to be permitted for download in the front end while the files declared in the `ORIGINAL` file group are hidden:
+
+```XML
+<mets:fileGrp USE="ORIGINAL">
+     <mets:file ID="ATT-0" MIMETYPE="application/pdf">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Archival copy" />
+     </mets:file>
+</mets:fileGrp>
+<mets:fileGrp USE="DOWNLOAD">
+     <mets:file ID="ATT-1" MIMETYPE="application/pdf">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Public document" />
+     </mets:file>
+</mets:fileGrp>
+```
+### Denote archival value via `USE` attribute
+
+In principle every file is a candidate for archiving in some (long term) archival context. Which files will be used for archiving depends on the archival system configurations and workflows. To explicitly denote the archival value of a file set the `USE` attribute to `ARCHIVE`:
+
+```XML
+<mets:fileGrp USE="ORIGINAL">
+     <mets:file ID="ATT-0" MIMETYPE="application/pdf" USE="ARCHIVE">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Archival copy" />
+     </mets:file>
+</mets:fileGrp>
+```
+### Where the file attributes get stored
+
+Since the file handler doesn't store METS, all the file group and `USE` attribute information needs to be stored somewhere else. Fedoras `RELS-INT` datastream would be the proper place for storing those properties by using the [PREMIS](http://www.loc.gov/standards/premis/) ontology However, this would require rewriting a big part of the underlying [SWORD library](https://github.com/slub/sword-fedora) and parts of the [METS Disseminator](https://github.com/qucosa/qucosa-fcrepo-metsdisseminator).
+
+A quick (and not soo dirty) workaround for this is simply storing this in the flexible `SLUB-INFO` datastream. File infomation about download and archival value are stored in `<slub:attachment>` located in the `<slub:info>/<slub:rights>` element. Here information augmenting every datastream is stored and gets updated on every SWORD ingest and update request:
+
+```XML
+<slub:info>
+     <slub:rights>
+          <slub:attachment slub:ref="ATT-0" slub:hasArchivalValue="yes" slub:isDownloadable="yes"/>
+     </slub:rights>
+</slub:info>
+```
