@@ -25,16 +25,16 @@ Here is an overview of the structure:
         </mets:mdWrap>
     </mets:dmdSec>
 
-    <!-- Administrative metadata section -->
+    <!-- Technical metadata section -->
     <mets:amdSec ID="AMD_000">
-        <mets:rightsMD ID="TECH_000">
+        <mets:techMD ID="TECH_000">
             <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="SLUBINFO" MIMETYPE="application/vnd.slub-info+xml">
                 <mets:xmlData>
                     <!-- SLUB-INFO record is embedded here -->
                 </mets:xmlData>
             </mets:mdWrap>
         </mets:rightsMD>
-    </mets:amdSec>
+    </mets:techSec>
 
     <!-- File section -->
     <mets:fileSec>
