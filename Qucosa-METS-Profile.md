@@ -16,6 +16,9 @@ Here is an overview of the structure:
     xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
     xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/version19/mets.v1-9.xsd">
 
+    <!-- Record header -->
+    <mets:metsHdr RECORDSTATE="ACTIVE"/>
+
     <!-- Descriptive metadata section -->
     <mets:dmdSec ID="DMD_000">
         <mets:mdWrap MDTYPE="MODS">
