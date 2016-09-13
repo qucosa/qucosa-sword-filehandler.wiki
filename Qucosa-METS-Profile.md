@@ -14,6 +14,7 @@ Here is an overview of the structure:
 <?xml version="1.0" encoding="UTF-8"?>
 <mets:mets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:mext="http://slub-dresden.de/mets"
     xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/version19/mets.v1-9.xsd">
 
     <!-- Record header -->
@@ -44,12 +45,12 @@ Here is an overview of the structure:
         <!-- This file-group holds all references to the objects attachments -->
         <mets:fileGrp USE="ORIGINAL">
             <!-- A file is described by ID, media-type and actual location -->
-            <mets:file ID="ATT-0" MIMETYPE="application/pdf">
+            <mets:file ID="ATT-0" MIMETYPE="application/pdf" mext:LABEL="Hauptdokument">
                 <!--  -->
-                <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei1.pdf" xlink:title="Hauptdokument" />
+                <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei1.pdf" />
             </mets:file>
             <!-- The number of files is not limited -->
-            <mets:file ID="ATT-1" MIMETYPE="application/pdf">
+            <mets:file ID="ATT-1" MIMETYPE="application/pdf" mext:LABEL="Sekundärdokument" >
                 <mets:FLocat LOCTYPE="URL" xlink:href="http://www.qucosa.de/fileadmin/data/datei2.pdf" />
             </mets:file>
         </mets:fileGrp>
@@ -80,14 +81,31 @@ When the SWORD service processes an ingest request the Qucosa File Handler takes
 If a referenced file is temporary just for an ingest or update request, the Qucosa SWORD file handler can be instructed to delete the file after a successful ingest into the repository. This is used to share a common upload directory between a front end system and the SWORD system. It does so for `<FLocat>` elements with the attribute `USE` set to `TEMPORARY` and only if the URI of the file has the scheme `file:`:
 
 ```XML
-<mets:file ID="ATT-2" MIMETYPE="application/pdf">
+<mets:file ID="ATT-2" MIMETYPE="application/pdf" mext:LABEL="Attachment">
   <mets:FLocat xmlns:xlin="http://www.w3.org/1999/xlink" LOCTYPE="URL" USE="TEMPORARY"
-               xlin:href="file:/Attachment.pdf"
-               xlin:title="Attachment"/>
+               xlin:href="file:/Attachment.pdf" />
 </mets:file>
 ```
 
 For this to work, the SWORD service needs write access to the referenced file. In case the service fails to delete the file, any successful ingest is not effected and the file will just remain in the directory.
+
+### Custom SLUB METS extension attribute for file label
+
+Unfortunately, the METS <file> element doesn't have a LABEL attribute for individually naming the referenced file. Thus a custom METS extension attribute is used to denote a files label. The extension schema is relatively simple:
+
+```XML
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://slub-dresden.de/mets"
+           xmlns="http://slub-dresden.de/mets"
+           elementFormDefault="qualified" attributeFormDefault="unqualified"
+           version="1.0">
+    <xs:attribute name="LABEL">
+        <xs:simpleType>
+            <xs:restriction xml:base="xs:string"/>
+        </xs:simpleType>
+    </xs:attribute>
+</xs:schema>
+```
 
 ### Download permission information via MODS file group
 
@@ -95,13 +113,13 @@ Beside file elements in the file group `ORIGINAL` there can one more file group 
 
 ```XML
 <mets:fileGrp USE="ORIGINAL">
-     <mets:file ID="ATT-0" MIMETYPE="application/pdf">
-          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Archival copy" />
+     <mets:file ID="ATT-0" MIMETYPE="application/pdf" mext:LABEL="Archival copy">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." />
      </mets:file>
 </mets:fileGrp>
 <mets:fileGrp USE="DOWNLOAD">
-     <mets:file ID="ATT-1" MIMETYPE="application/pdf">
-          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Public document" />
+     <mets:file ID="ATT-1" MIMETYPE="application/pdf" mext:LABEL="Public document">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." />
      </mets:file>
 </mets:fileGrp>
 ```
@@ -111,8 +129,8 @@ In principle every file is a candidate for archiving in some (long term) archiva
 
 ```XML
 <mets:fileGrp USE="ORIGINAL">
-     <mets:file ID="ATT-0" MIMETYPE="application/pdf" USE="ARCHIVE">
-          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." xlink:title="Archival copy" />
+     <mets:file ID="ATT-0" MIMETYPE="application/pdf" USE="ARCHIVE" mext:LABEL="Archival copy">
+          <mets:FLocat LOCTYPE="URL" xlink:href="http://..." />
      </mets:file>
 </mets:fileGrp>
 ```
